@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#050806" />
+  <title>Minecraft 1.7.10 网页版 · JS</title>
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050806;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+#game_frame{position:relative;width:100%;height:100%;background:#000}
+#boot{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#243b25 0,#0b120d 48%,#050806 100%);color:#e8f5e9;z-index:10;text-align:center;padding:24px}
+.boot-card{max-width:560px}
+.cube{width:54px;height:54px;margin:0 auto 24px;background:#6aa84f;box-shadow:inset -9px -9px 0 #355c25,inset 9px 9px 0 #9ccc65;animation:float 1.25s steps(4,end) infinite}
+h1{font-size:clamp(22px,3vw,34px);margin:0 0 12px;letter-spacing:.04em;text-shadow:0 3px 0 #000}
+p{color:#b9cbb9;line-height:1.8;margin:8px 0}
+.status{color:#9ccc65;font-size:14px}
+.error{color:#ff8a80;white-space:pre-wrap;word-break:break-word}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+</style>
+  
+</head>
+<body id="game_frame">
+  <div id="boot">
+    <div class="boot-card">
+      <div class="cube"></div>
+      <h1>Minecraft 1.7.10 网页版</h1>
+      <p>JavaScript 兼容版：兼容性更好，首次加载约 20 MB。</p>
+      <p id="boot-message" class="status">正在加载游戏文件，请稍候……</p>
+    </div>
+  </div>
+  <script src="classes.js"></script>
+  <script>
+  (function() {
+    const relayId = Math.floor(Math.random() * 2);
+    window.eaglercraftXOpts = {
+  demoMode: false,
+  container: "game_frame",
+  lang: "zh_CN",
+  assetsURI: "assets.epk",
+  localesURI: "../lang/",
+  worldsDB: "worlds",
+  logInvalidCerts: true,
+  crashOnUncaughtExceptions: true,
+  relays: [
+        { addr: "wss://relay.lax1dude.net/", comment: "lax1dude relay", primary: relayId === 0 },
+        { addr: "wss://relay.shhnowisnottheti.me/", comment: "ayunami relay #1", primary: relayId === 1 }
+      ]
+};
+try {
+  const params = new URLSearchParams(window.location.search);
+  const joinServer = params.get("server");
+  if (joinServer) window.eaglercraftXOpts.joinServer = joinServer;
+} catch (_) {}
+    
+    
+window.addEventListener("load", function() {
+  try {
+    if (typeof window.main !== "function") throw new Error("游戏运行库尚未加载完成，请刷新页面重试。");
+    window.main();
+  } catch (err) {
+    const msg = document.getElementById("boot-message");
+    if (msg) { msg.className = "error"; msg.textContent = (err && err.message) ? err.message : String(err); }
+    console.error(err);
+  }
+});
+
+  })();
+  </script>
+  
+</body>
+</html>

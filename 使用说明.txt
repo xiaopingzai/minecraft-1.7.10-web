@@ -1,0 +1,26 @@
+Minecraft 1.7.10 网页移植版
+
+交付内容：
+1. minecraft-1.7.10-js-standalone.html：JavaScript 单文件版，代码和资源已内联。
+2. minecraft-1.7.10-wasm-standalone.html：WebAssembly 单文件版，代码和资源已内联。
+3. website/：完整静态网站，包含 JS 版、WASM 版、语言文件、图标和部署配置。
+
+网站部署：
+- 将 website 目录中的全部文件上传到 GitHub Pages、Netlify、Cloudflare Pages、Nginx、Apache 或其他静态服务器。
+- 必须通过 HTTP/HTTPS 访问；不要直接双击 website/js/index.html 或 website/wasm/index.html，因为浏览器会限制本地 fetch 大资源。
+- 本地预览：进入 website 目录后运行 python3 -m http.server 8080，然后打开 http://localhost:8080/。
+- WASM 版推荐最新版 Chrome / Edge；不支持 WebAssembly GC / JSPI 时请使用 JS 版。
+
+存档说明：
+- 世界、设置和登录状态保存在当前浏览器的 IndexedDB 中。
+- 清理浏览器站点数据、使用隐私窗口或更换域名前，请先备份存档。
+- 不同域名、不同浏览器之间的存档默认不互通。
+
+性能建议：
+- 桌面端优先使用 WASM 版并开启浏览器硬件加速。
+- 网站已附带 _headers、.htaccess 和 web.config，可用于静态缓存和 MIME 类型配置。
+- 更新版本时建议放入新的版本目录，避免旧缓存影响。
+
+版权说明：
+- 客户端版本已核对为 Minecraft Java Edition 1.7.10，SHA-1：e80d9b3bf5085002218d4be59e668bac718abbc6。
+- 网页移植基于 EaglercraftX / q13x 社区构建；Minecraft 及相关素材版权归 Mojang / Microsoft 所有。
